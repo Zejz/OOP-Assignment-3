@@ -1,12 +1,47 @@
-void main() {
-    // Instance of this class
-    CarController cc = new CarController();
+import javax.swing.SwingUtilities;
 
-    // TODO uncomment, and adapt if necessary
-    cc.cars.add(new Volvo240(100,200));
-    cc.cars.add(new Saab95(100,300));
-    System.out.println(cc.cars);
-    // Start a new view and send a reference to the controller
-    cc.frame = new CarView("CarSim 1.0", cc);
-    cc.startTimer();
+public class CarApplication {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            CarModel model = new CarModel(
+                    CarView.X,
+                    CarView.Y - 240
+            );
+
+            model.addCar(new Volvo240(100, 200));
+            model.addCar(new Saab95(100, 300));
+
+            CarController controller = new CarController(model);
+            CarView view = new CarView("CarSim 1.0");
+
+            model.setUpdateView(view);
+
+            view.setGasActionListener(
+                    event -> controller.gas(view.getGasAmount())
+            );
+            view.setBrakeActionListener(
+                    event -> controller.brake(view.getGasAmount())
+            );
+            view.setTurnLeftActionListener(
+                    event -> controller.turnleft()
+            );
+            view.setTurnRightActionListener(
+                    event -> controller.turnright()
+            );
+            view.setTurboOnActionListener(
+                    event -> controller.turboOn()
+            );
+            view.setTurboOffActionListener(
+                    event -> controller.turboOff()
+            );
+            view.setStartActionListener(
+                    event -> controller.startAllCars()
+            );
+            view.setStopActionListener(
+                    event -> controller.stopAllCars()
+            );
+
+            controller.startTimer();
+        });
+    }
 }
