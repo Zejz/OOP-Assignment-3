@@ -11,6 +11,7 @@ public class CarModel {
     private final int panelWidth;
     private final int panelHeight;
     private final Random random = new Random();
+    private final CarFactory[] factories = {new VolvoFactory(), new SaabFactory()};
     private UpdateView updateView;
 
     public CarModel(int panelWidth, int panelHeight) {
@@ -37,7 +38,7 @@ public class CarModel {
     public void addRandomCar() {
         int x = random.nextInt(Math.max(1, panelWidth - 115));
         int y = random.nextInt(Math.max(1, panelHeight - 55));
-        addCar(random.nextBoolean() ? new Volvo240(x, y) : new Saab95(x, y));
+        addCar(factories[random.nextInt(factories.length)].createCar(x, y));
     }
 
     public void removeCar() {

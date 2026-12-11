@@ -4,8 +4,8 @@ public class CarApplication {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             CarModel model = new CarModel(CarView.X, CarView.Y - 240);
-            model.addCar(new Volvo240(100, 200));
-            model.addCar(new Saab95(100, 300));
+            model.addCar(new VolvoFactory().createCar(100, 200));
+            model.addCar(new SaabFactory().createCar(100, 300));
 
             CarController controller = new CarController(model);
             CarView view = new CarView("CarSim 1.0");

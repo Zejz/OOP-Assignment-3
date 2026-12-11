@@ -260,6 +260,22 @@ public class CarTest {
                 model.getCars().isEmpty());
     }
 
+    private static void testAddedCarsReceiveControls() {
+        CarModel model = new CarModel(800, 560);
+        model.addRandomCar();
+        model.startAllCars();
+        model.gas(50);
+        reportResult("added cars receive normal controls",
+                model.getCars().size() == 1
+                        && model.getCars().get(0).getCurrentSpeed() > 0.1);
+    }
+
+    private static void testCarFactories() {
+        boolean ok = new VolvoFactory().createCar(0, 0) instanceof Volvo240
+                && new SaabFactory().createCar(0, 0) instanceof Saab95;
+        reportResult("car factories create the requested car types", ok);
+    }
+
     public static void main(String[] args) {
         testInitialState();
         testCarSpecs();
@@ -287,5 +303,7 @@ public class CarTest {
         testBrakeDecreasesNegSpeed();
         testCarLimitAndRemoval();
         testRemoveFromEmptyModel();
+        testAddedCarsReceiveControls();
+        testCarFactories();
     }
 }
