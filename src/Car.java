@@ -6,16 +6,21 @@ public abstract class Car implements Movable {
     private double currentSpeed;
     private Color color;
     private final String modelName;
+    private final int modelWidth;
+    private final int modelHeight;
+
 
     private double x;
     private double y;
     private int direction;
 
-    public Car(int nrDoors, double enginePower, Color color, String modelName,int x,int y) {
+    public Car(int nrDoors, double enginePower, Color color, String modelName, int modelWidth, int modelHeight,int x,int y) {
         this.nrDoors = nrDoors;
         this.enginePower = enginePower;
         this.color = color;
         this.modelName = modelName;
+        this.modelWidth = modelWidth;
+        this.modelHeight = modelHeight;
         this.x = x;
         this.y = y;
         stopEngine();
@@ -45,6 +50,10 @@ public abstract class Car implements Movable {
         return modelName;
     }
 
+    public int getModelWidth() {return modelWidth;}
+
+    public int getModelHeight() {return modelHeight;}
+
     public double getX() {
         return x;
     }
@@ -58,7 +67,9 @@ public abstract class Car implements Movable {
     }
 
     public void startEngine() {
+        if (currentSpeed== 0) {
         currentSpeed = 0.1;
+        }
     }
 
     public void stopEngine() {
@@ -82,11 +93,28 @@ public abstract class Car implements Movable {
     }
 
     public void gas(double amount) {
+         if (currentSpeed != 0){
         incrementSpeed(amount);
+        }
     }
 
     public void brake(double amount) {
         decrementSpeed(amount);
+    }
+
+    public void hitBorder(int panelWidth, int panelHeight) {
+        boolean hitBoundary =
+                (x < 0 && direction == 180)
+                        || (x > panelWidth - getModelWidth() && direction == 0)
+                        || (y < 0 && direction == 270)
+                        || (y > panelHeight - getModelHeight()  && direction == 90);
+
+        if (hitBoundary) {
+            stopEngine();
+            turnLeft();
+            turnLeft();
+            startEngine();
+        }
     }
 
     @Override 

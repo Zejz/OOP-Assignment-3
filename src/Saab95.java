@@ -4,7 +4,7 @@ public class Saab95 extends Car {
     private boolean turboOn;
 
     public Saab95(int x, int y) {
-        super(2, 125, Color.red, "Saab95",x,y);
+        super(2, 125, Color.red, "Saab95",115,55,x,y);
     }
     public Saab95(){
         this(0,0);
