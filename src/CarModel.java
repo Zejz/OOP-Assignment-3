@@ -30,7 +30,7 @@ public class CarModel {
 
     public void addCar(Car car) {
         if (cars.size() < MAX_CARS) {
-            cars.add(Objects.requireNonNull(car));
+            cars.add(Objects.requireNonNull(car));            car.startEngine();
             notifyView();
         }
     }
