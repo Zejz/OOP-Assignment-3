@@ -39,6 +39,11 @@ public class DrawPanel extends JPanel {
         }
         carPoints.add(new Point());
     }
+
+    void removeCar(int index) {
+        carImages.remove(index);
+        carPoints.remove(index);
+    }
     // This method is called each time the panel updates/refreshes/repaints itself
     // TODO: Change to suit your needs.
     @Override

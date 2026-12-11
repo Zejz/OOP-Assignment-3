@@ -239,6 +239,25 @@ public class CarTest {
         double before = saab.getCurrentSpeed();
         saab.brake(-0.2);
         reportResult("brake can not increase speed", saab.getCurrentSpeed() == before);
+
+    }
+
+    private static void testCarLimitAndRemoval() {
+        CarModel model = new CarModel(800, 560);
+        for (int i = 0; i < CarModel.MAX_CARS + 1; i++) {
+            model.addCar(new Volvo240());
+        }
+        boolean capped = model.getCars().size() == CarModel.MAX_CARS;
+        model.removeCar();
+        reportResult("car model limits additions and removes one car",
+                capped && model.getCars().size() == CarModel.MAX_CARS - 1);
+    }
+
+    private static void testRemoveFromEmptyModel() {
+        CarModel model = new CarModel(800, 560);
+        model.removeCar();
+        reportResult("removing from an empty car model has no effect",
+                model.getCars().isEmpty());
     }
 
     public static void main(String[] args) {
@@ -266,5 +285,7 @@ public class CarTest {
         testCurrentSpeedInterval();
         testGasIncreasesNegSpeed();
         testBrakeDecreasesNegSpeed();
+        testCarLimitAndRemoval();
+        testRemoveFromEmptyModel();
     }
 }

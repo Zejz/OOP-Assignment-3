@@ -8,10 +8,8 @@ public class CarView extends JFrame implements UpdateView {
     public static final int Y = 800;
 
     private final DrawPanel drawPanel = new DrawPanel(X, Y - 240);
-
     private final JPanel controlPanel = new JPanel();
     private final JPanel gasPanel = new JPanel();
-
     private final JLabel gasLabel = new JLabel("Amount of gas");
 
     private final JButton gasButton = new JButton("Gas");
@@ -20,12 +18,13 @@ public class CarView extends JFrame implements UpdateView {
     private final JButton rightButton = new JButton("→ Turn right →");
     private final JButton turboOnButton = new JButton("Saab Turbo on");
     private final JButton turboOffButton = new JButton("Saab Turbo off");
+    private final JButton addCarButton = new JButton("Add car");
+    private final JButton removeCarButton = new JButton("Remove car");
     private final JButton startButton = new JButton("Start all cars");
     private final JButton stopButton = new JButton("Stop all cars");
 
-    private JSpinner gasSpinner;
     private int gasAmount = 50;
-    private int displayedCarCount = 0;
+    private int displayedCarCount;
 
     public CarView(String frameName) {
         initComponents(frameName);
@@ -35,18 +34,11 @@ public class CarView extends JFrame implements UpdateView {
         setTitle(title);
         setPreferredSize(new Dimension(X, Y));
         setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
-
         add(drawPanel);
 
-        SpinnerModel spinnerModel =
-                new SpinnerNumberModel(gasAmount, 0, 100, 1);
-
-        gasSpinner = new JSpinner(spinnerModel);
-        gasSpinner.addChangeListener(event -> {
-            Object value = gasSpinner.getValue();
-            gasAmount = ((Number) value).intValue();
-        });
-
+        JSpinner gasSpinner = new JSpinner(new SpinnerNumberModel(gasAmount, 0, 100, 1));
+        gasSpinner.addChangeListener(event ->
+                gasAmount = ((Number) gasSpinner.getValue()).intValue());
         gasPanel.setLayout(new BorderLayout());
         gasPanel.add(gasLabel, BorderLayout.PAGE_START);
         gasPanel.add(gasSpinner, BorderLayout.PAGE_END);
@@ -59,6 +51,8 @@ public class CarView extends JFrame implements UpdateView {
         controlPanel.add(turboOffButton);
         controlPanel.add(leftButton);
         controlPanel.add(rightButton);
+        controlPanel.add(addCarButton);
+        controlPanel.add(removeCarButton);
         controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
         controlPanel.setBackground(Color.CYAN);
         add(controlPanel);
@@ -69,7 +63,6 @@ public class CarView extends JFrame implements UpdateView {
         add(startButton);
 
         stopButton.setBackground(Color.RED);
-        stopButton.setForeground(Color.BLACK);
         stopButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
         add(stopButton);
 
@@ -107,6 +100,14 @@ public class CarView extends JFrame implements UpdateView {
         turboOffButton.addActionListener(listener);
     }
 
+    public void setAddCarActionListener(ActionListener listener) {
+        addCarButton.addActionListener(listener);
+    }
+
+    public void setRemoveCarActionListener(ActionListener listener) {
+        removeCarButton.addActionListener(listener);
+    }
+
     public void setStartActionListener(ActionListener listener) {
         startButton.addActionListener(listener);
     }
@@ -121,16 +122,14 @@ public class CarView extends JFrame implements UpdateView {
             drawPanel.addCar(cars.get(displayedCarCount).getModelName());
             displayedCarCount++;
         }
-
-        for (int i = 0; i < cars.size(); i++) {
-            Car car = cars.get(i);
-            drawPanel.moveit(
-                    i,
-                    (int) Math.round(car.getX()),
-                    (int) Math.round(car.getY())
-            );
+        while (displayedCarCount > cars.size()) {
+            drawPanel.removeCar(displayedCarCount - 1);
+            displayedCarCount--;
         }
-
+        for (int i = 0; i < cars.size(); i++) {
+            drawPanel.moveit(i, (int) Math.round(cars.get(i).getX()),
+                    (int) Math.round(cars.get(i).getY()));
+        }
         drawPanel.repaint();
     }
 }
